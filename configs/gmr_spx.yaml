@@ -1,0 +1,30 @@
+# Course 3, Part 3: the IRL (GMR) model on the S&P 500 price file from Course 2.
+# Prices stand in for caps (fine while share counts are fixed).
+name: gmr_spx
+
+data:
+  source: csv
+  path: data/raw/spx_holdings_and_spx_closeprice.csv   # first column holds the dates
+  drop_columns: [SPX]       # the index itself
+  scale: initial
+  periods_per_year: 252
+  missing: drop_rows        # rows where the market was closed (9/11, Sandy, ...)
+
+signals:
+  - {name: gap10, kind: sma_gap, window: 10}
+  - {name: xover, kind: ma_crossover, short: 10, long: 30}
+  - {name: relmom20, kind: relative_momentum, window: 20}
+standardize_signals: true
+
+model:
+  name: gmr
+
+estimation:
+  covariance: equicorrelation
+
+split:
+  train_end: 2009-12-31
+
+backtest:
+  policies: [long_short, equal_weight]
+  cost_bps: 5

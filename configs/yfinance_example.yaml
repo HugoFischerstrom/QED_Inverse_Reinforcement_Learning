@@ -1,0 +1,20 @@
+# Download fresh prices instead of using a CSV (needs: pip install -e '.[data]').
+name: qed_yfinance_megacaps
+
+data:
+  source: yfinance
+  tickers: [AAPL, MSFT, AMZN, GOOGL, META, NVDA, JPM, XOM, JNJ, PG]
+  start: 2015-01-01
+  scale: initial
+  periods_per_year: 252
+
+signals:
+  - {name: gap10, kind: sma_gap, window: 10}
+  - {name: relmom20, kind: relative_momentum, window: 20}
+standardize_signals: true
+
+model:
+  name: qed
+
+split:
+  train_fraction: 0.7

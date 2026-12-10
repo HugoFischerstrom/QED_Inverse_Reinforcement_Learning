@@ -1,0 +1,19 @@
+# Course 4 notebook, reproduced: the QED model on Dow 30 caps scaled by 1e11,
+# 10/30-day log-SMA signals, time unit = 1 trading day.
+name: coursera_c4_qed_dji
+
+data:
+  source: csv
+  path: data/raw/dja_cap.csv
+  scale: 1.0e11
+  periods_per_year: 1
+
+signals:
+  - {name: sma10, kind: log_sma, window: 10}
+  - {name: sma30, kind: log_sma, window: 30}
+
+model:
+  name: qed
+
+estimation:
+  covariance: equicorrelation

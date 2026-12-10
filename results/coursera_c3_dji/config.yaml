@@ -1,0 +1,20 @@
+name: coursera_c3_dji
+data:
+  source: csv
+  path: data/raw/dja_cap.csv
+  periods_per_year: 1
+signals:
+- name: sma10
+  kind: log_sma
+  window: 10
+- name: sma30
+  kind: log_sma
+  window: 30
+model:
+  name: log_ou
+estimation:
+  covariance: equicorrelation
+backtest:
+  policies:
+  - long_short
+  - equal_weight

@@ -1,0 +1,32 @@
+name: qed_dji
+data:
+  source: csv
+  path: data/raw/dja_cap.csv
+  scale: initial
+  periods_per_year: 252
+signals:
+- name: gap10
+  kind: sma_gap
+  window: 10
+- name: xover
+  kind: ma_crossover
+  short: 10
+  long: 30
+- name: relmom20
+  kind: relative_momentum
+  window: 20
+standardize_signals: true
+model:
+  name: qed
+  params: {}
+estimation:
+  covariance: equicorrelation
+  penalties: []
+split:
+  train_end: 2015-12-31
+backtest:
+  policies:
+  - long_short
+  - long_only
+  - equal_weight
+  cost_bps: 5

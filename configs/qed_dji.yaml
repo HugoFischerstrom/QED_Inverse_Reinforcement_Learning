@@ -1,0 +1,38 @@
+# Research default: QED on the Dow 30 in annualised units, with stationary signals
+# and an out-of-sample test period. All stocks share one set of parameters. Per-stock
+# parameters fit the training sample better but do worse out of sample (see README).
+name: qed_dji
+
+data:
+  source: csv
+  path: data/raw/dja_cap.csv
+  scale: initial            # each stock's cap / its cap on the first date, so x starts at 1
+  periods_per_year: 252     # dt = 1/252: parameters, vols and default rates are per year
+
+signals:
+  - {name: gap10, kind: sma_gap, window: 10}              # log x - log SMA10
+  - {name: xover, kind: ma_crossover, short: 10, long: 30}
+  - {name: relmom20, kind: relative_momentum, window: 20}
+standardize_signals: true   # z-scored with training-sample statistics
+
+model:
+  name: qed
+  params: {}                # per parameter: init, bounds [lo, hi], fixed, sharing (global | per_asset)
+  # params:
+  #   a: {sharing: per_asset}
+  #   kappa: {sharing: per_asset}
+  #   g: {sharing: per_asset}
+
+estimation:
+  covariance: equicorrelation    # isotropic | diagonal | equicorrelation | full
+  penalties: []
+  # Course 4, Part 2: pull Kramers default rates towards a market-implied level
+  # penalties:
+  #   - {kind: kramers_rate, target: 0.01, weight: 50.0}   # 1% per year
+
+split:
+  train_end: 2015-12-31
+
+backtest:
+  policies: [long_short, long_only, equal_weight]
+  cost_bps: 5

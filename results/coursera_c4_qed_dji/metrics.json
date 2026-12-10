@@ -1,0 +1,40 @@
+{
+  "train": {
+    "nll": -188398.36583791734,
+    "nll_per_obs": -3.06338806240516,
+    "nll_per_obs_zero_drift": -3.0632863025985744,
+    "loglik_gain_per_obs": 0.0001017598065858086,
+    "r2_vs_zero": 0.0007386842755900958,
+    "ic_mean": 0.016048737617509856,
+    "ic_tstat": 3.3948927626657577,
+    "hit_rate": 0.5058048780487805
+  },
+  "aic": -376782.7316758347,
+  "bic": -376719.54412865813,
+  "converged": true,
+  "kramers": {
+    "n_assets_with_barrier": 0,
+    "median_rate": null
+  },
+  "backtest": {
+    "sample": "train (in-sample!)",
+    "long_short": {
+      "ann_return": 0.044248371427717315,
+      "ann_vol": 0.04295613334738918,
+      "sharpe": 1.0294383331359707,
+      "max_drawdown": -0.0679082181963222,
+      "hit_rate": 0.5336585365853659,
+      "total_return": 0.42222226918717376,
+      "avg_turnover": 0.009390725118418757
+    },
+    "equal_weight": {
+      "ann_return": 0.10504848182610083,
+      "ann_vol": 0.14245706869079147,
+      "sharpe": 0.7726676739562545,
+      "max_drawdown": -0.17087203133197904,
+      "hit_rate": 0.5390243902439025,
+      "total_return": 1.2537393886115997,
+      "avg_turnover": 0.0
+    }
+  }
+}
